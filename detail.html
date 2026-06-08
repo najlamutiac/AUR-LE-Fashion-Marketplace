@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
-  <title>Detail Produk — AURÈLE</title>
+  <title>Checkout — AURÈLE</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -28,36 +28,30 @@
     </div>
   </nav>
 
-  <div id="page-detail" class="page">
-    <div class="detail-container">
-      <div class="detail-gallery">
-        <div class="detail-main-img" id="detailMainImg"></div>
-      </div>
-      <div class="detail-info">
-        <span class="detail-brand" id="detailBrand">BRAND</span>
-        <h1 class="detail-name" id="detailName">Nama Produk Busana</h1>
-        <div class="detail-price-row">
-          <span class="detail-price" id="detailPrice">Rp 0</span>
-        </div>
-        <p class="detail-desc">Dibuat menggunakan katun organik premium dengan serat rajut ultra lembut berpori renggang nyaman. Memberikan proteksi sirkulasi udara maksimal sepanjang hari.</p>
-        
-        <h4 class="form-label">Pilih Ukuran:</h4>
-        <div class="size-options">
-          <button class="size-btn active">S</button>
-          <button class="size-btn">M</button>
-          <button class="size-btn">L</button>
-        </div>
-
-        <h4 class="form-label">Jumlah Beli:</h4>
-        <div class="qty-container">
-          <button class="qty-btn" onclick="changeQty(-1)">−</button>
-          <div class="qty-val" id="qtyVal">1</div>
-          <button class="qty-btn" onclick="changeQty(1)">+</button>
-        </div>
-
-        <button class="btn btn-primary" style="padding:16px 40px; margin-top:10px;" onclick="addSelectedToCart()">Tambah Ke Keranjang Belanja 🛒</button>
-      </div>
+  <div id="page-checkout" class="page" style="max-width:600px; margin:0 auto; padding-top:110px; padding-bottom:40px;">
+    <h2 class="form-title">Informasi Pengiriman</h2>
+    <p class="form-subtitle">Lengkapi koordinat alamat guna pengiriman ekspedisi logistik</p>
+    
+    <div class="form-group">
+      <label class="form-label">Nama Penerima Paket</label>
+      <input type="text" class="form-input" placeholder="Nama Penerima">
     </div>
+    <div class="form-group">
+      <label class="form-label">Alamat Rumah Lengkap</label>
+      <input type="text" class="form-input" placeholder="Nama jalan, nomor rumah, RT/RW, kota, provinsi">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Nomor Kontak Whatsapp</label>
+      <input type="tel" class="form-input" placeholder="08xxxxxxxxxx">
+    </div>
+
+    <div style="margin:40px 0; border-top:1px solid var(--border); padding-top:20px;">
+      <h4 class="form-label">Opsi Pembayaran:</h4>
+      <label style="display:block; margin:14px 0; cursor:pointer;"><input type="radio" name="paymethod" checked> Virtual Account Bank Transfer</label>
+      <label style="display:block; margin:14px 0; cursor:pointer;"><input type="radio" name="paymethod"> Gerbang Dompet Elektronik QRIS</label>
+    </div>
+
+    <button class="btn btn-primary" style="width:100%; justify-content:center;" onclick="placeOrder()">Selesaikan Konfirmasi Pesanan →</button>
   </div>
 
   <script src="script.js"></script>

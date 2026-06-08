@@ -2,13 +2,13 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Riwayat Transaksi — AURÈLE</title>
+  <title>Detail Produk — AURÈLE</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <div id="toast"></div>
 
+  <!-- Navbar Standard -->
   <nav class="nav" id="mainNav">
     <div class="nav-logo" onclick="showPage('landing')">AURÈLE</div>
     <ul class="nav-links">
@@ -16,27 +16,47 @@
       <li><a onclick="showPage('catalog')">Pria</a></li>
       <li><a onclick="showPage('catalog')">Wanita</a></li>
       <li><a onclick="showPage('catalog')">Sale</a></li>
-      <li><a onclick="showPage('history')">History</a></li>
-      <li><a onclick="showPage('about')">Tentang</a></li>
+      <li><a onclick="showPage('history')">History</a></li> <li><a onclick="showPage('about')">Tentang</a></li>
     </ul>
     <div class="nav-actions">
-      <button class="nav-icon-btn" onclick="showPage('wishlist')">🤍</button>
-      <button class="nav-icon-btn" onclick="showPage('cart')" style="position:relative;">🛒 <span class="cart-badge">0</span></button>
-      <button class="btn btn-outline" onclick="showPage('auth')">Login</button>
+      <button class="nav-icon-btn" onclick="showPage('wishlist')" title="Wishlist">🤍</button>
+      <button class="nav-icon-btn" onclick="showPage('cart')" title="Cart" style="position:relative">
+        🛒 <span class="cart-badge">0</span>
+      </button>
+      <button class="nav-icon-btn" onclick="showPage('profile')" title="Profile">👤</button>
+      <button class="btn btn-outline" onclick="showPage('auth')" style="padding:10px 20px; font-size:11px">Login</button>
     </div>
   </nav>
 
-  <div id="page-history" class="page" style="max-width: 800px; margin: 0 auto; padding-left: 20px; padding-right: 20px;">
-    <div style="margin-top: 30px; margin-bottom: 40px; text-align: center;">
-      <span class="section-tag">Aktivitas Akun</span>
-      <h1 class="section-title" style="font-size:38px;">Riwayat <em>Belanja</em> Anda</h1>
-      <p style="color: var(--muted); margin-top: 8px; font-size: 14px;">Pantau status pengiriman paket dan rekam transaksi invoice Anda</p>
-    </div>
+  <div id="page-detail" class="page">
+    <div class="detail-container">
+      <div class="detail-gallery">
+        <div class="detail-main-img" id="detailMainImg"></div>
+      </div>
+      <div class="detail-info">
+        <span class="detail-brand" id="detailBrand">BRAND</span>
+        <h1 class="detail-name" id="detailName">Nama Produk Busana</h1>
+        <div class="detail-price-row">
+          <span class="detail-price" id="detailPrice">Rp 0</span>
+        </div>
+        <p class="detail-desc">Dibuat menggunakan katun organik premium dengan serat rajut ultra lembut berpori renggang nyaman. Memberikan proteksi sirkulasi udara maksimal sepanjang hari.</p>
+        
+        <h4 class="form-label">Pilih Ukuran:</h4>
+        <div class="size-options">
+          <button class="size-btn active">S</button>
+          <button class="size-btn">M</button>
+          <button class="size-btn">L</button>
+        </div>
 
-    <div id="historyListContainer"></div>
+        <h4 class="form-label">Jumlah Beli:</h4>
+        <div class="qty-container">
+          <button class="qty-btn" onclick="changeQty(-1)">−</button>
+          <div class="qty-val" id="qtyVal">1</div>
+          <button class="qty-btn" onclick="changeQty(1)">+</button>
+        </div>
 
-    <div style="text-align: center; margin-top: 40px; margin-bottom: 60px;">
-      <button class="btn btn-outline" onclick="showPage('catalog')">← Kembali Berbelanja</button>
+        <button class="btn btn-primary" style="padding:16px 40px; margin-top:10px;" onclick="addSelectedToCart()">Tambah Ke Keranjang Belanja 🛒</button>
+      </div>
     </div>
   </div>
 

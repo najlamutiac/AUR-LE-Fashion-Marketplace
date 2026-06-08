@@ -1,140 +1,45 @@
 <!DOCTYPE html>
 <html lang="id">
-
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AURÈLE — Fashion Marketplace</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <title>Riwayat Transaksi — AURÈLE</title>
   <link rel="stylesheet" href="style.css">
-  <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap"
-    rel="stylesheet">
 </head>
-
 <body>
-
-  <div class="page-loader" id="loader">
-    <div class="loader-logo">AURÈLE</div>
-    <div class="loader-bar">
-      <div class="loader-progress"></div>
-    </div>
-  </div>
-  <div class="scroll-progress" id="scrollProgress"></div>
   <div id="toast"></div>
 
-  <!-- Navbar -->
   <nav class="nav" id="mainNav">
     <div class="nav-logo" onclick="showPage('landing')">AURÈLE</div>
     <ul class="nav-links">
       <li><a onclick="showPage('catalog')">Koleksi</a></li>
-      <li><a onclick="goToCatalog('pria')">Pria</a></li>
-      <li><a onclick="goToCatalog('wanita')">Wanita</a></li>
-      <li><a onclick="goToCatalog('sale')">Sale</a></li>
+      <li><a onclick="showPage('catalog')">Pria</a></li>
+      <li><a onclick="showPage('catalog')">Wanita</a></li>
+      <li><a onclick="showPage('catalog')">Sale</a></li>
       <li><a onclick="showPage('history')">History</a></li>
       <li><a onclick="showPage('about')">Tentang</a></li>
     </ul>
     <div class="nav-actions">
-      <button class="nav-icon-btn" onclick="showPage('wishlist')" title="Wishlist">🤍</button>
-      <button class="nav-icon-btn" onclick="showPage('cart')" title="Cart" style="position:relative">
-        🛒 <span class="cart-badge">0</span>
-      </button>
-      <button class="nav-icon-btn" onclick="showPage('profile')" title="Profile">👤</button>
-      <button class="btn btn-outline" onclick="showPage('auth')"
-        style="padding:10px 20px; font-size:11px">Login</button>
+      <button class="nav-icon-btn" onclick="showPage('wishlist')">🤍</button>
+      <button class="nav-icon-btn" onclick="showPage('cart')" style="position:relative;">🛒 <span class="cart-badge">0</span></button>
+      <button class="btn btn-outline" onclick="showPage('auth')">Login</button>
     </div>
   </nav>
 
-  <div id="page-landing" class="page">
-    <section class="hero">
-      <div class="hero-left">
-        <div class="hero-eyebrow"><span class="hero-eyebrow-line"></span><span>Koleksi Terbaru 2025</span></div>
-        <h1 class="hero-title">Fashion<br><em>yang</em><br>Menceritakan<br>Dirimu</h1>
-        <p class="hero-subtitle">Temukan koleksi eksklusif dari brand terpilih. Kualitas premium, gaya tak lekang waktu.
-        </p>
-        <div class="hero-cta">
-          <button class="btn btn-primary" onclick="showPage('catalog')">Belanja Sekarang</button>
-          <button class="btn btn-outline" onclick="showPage('catalog')">Lihat Koleksi</button>
-        </div>
-      </div>
-      <div class="hero-right">
-        <div class="hero-image-container">
-          <div>
-            <img src="trench.jpg" class="hero-figure">
-          </div>
-          <div class="hero-tag">New Season</div>
-        </div>
-      </div>
-    </section>
-
-    <div class="features-strip">
-      <div class="feature-item"><span class="feature-icon">🚚</span>
-        <div class="feature-title">Gratis Ongkir</div>
-        <div class="feature-desc">Pengiriman gratis di atas 500rb</div>
-      </div>
-      <div class="feature-item"><span class="feature-icon">↩️</span>
-        <div class="feature-title">Mudah Retur</div>
-        <div class="feature-desc">30 hari jaminan pengembalian</div>
-      </div>
-      <div class="feature-item"><span class="feature-icon">🔒</span>
-        <div class="feature-title">Pembayaran Aman</div>
-        <div class="feature-desc">Enkripsi SSL 256-bit aman</div>
-      </div>
-      <div class="feature-item"><span class="feature-icon">💬</span>
-        <div class="feature-title">Support 24/7</div>
-        <div class="feature-desc">Hubungi kami kapan saja</div>
-      </div>
+  <div id="page-history" class="page" style="max-width: 800px; margin: 0 auto; padding-left: 20px; padding-right: 20px;">
+    <div style="margin-top: 30px; margin-bottom: 40px; text-align: center;">
+      <span class="section-tag">Aktivitas Akun</span>
+      <h1 class="section-title" style="font-size:38px;">Riwayat <em>Belanja</em> Anda</h1>
+      <p style="color: var(--muted); margin-top: 8px; font-size: 14px;">Pantau status pengiriman paket dan rekam transaksi invoice Anda</p>
     </div>
 
-    <section class="featured-section">
-      <div class="section-header">
-        <div>
-          <span class="section-tag">Featured</span>
-          <h2 class="section-title">Pilihan <em
-              style="font-family:var(--font-display);font-style:italic;color:var(--gold)">Terbaik</em> Kami</h2>
-        </div>
-        <button class="btn btn-outline" onclick="showPage('catalog')">Semua Produk →</button>
-      </div>
-      <div class="products-grid" id="featuredGrid"></div>
-    </section>
+    <div id="historyListContainer"></div>
 
-    <div class="banner-section">
-      <div class="banner-content">
-        <span class="banner-tag">Limited Offer</span>
-        <h2 class="banner-title">Sale hingga<br><em>50% Off</em><br>musim ini</h2>
-        <button class="btn btn-gold" onclick="showPage('catalog')">Belanja Sale →</button>
-      </div>
+    <div style="text-align: center; margin-top: 40px; margin-bottom: 60px;">
+      <button class="btn btn-outline" onclick="showPage('catalog')">← Kembali Berbelanja</button>
     </div>
-
-    <footer class="footer">
-      <div class="footer-grid">
-        <div>
-          <div class="footer-logo">AURÈLE</div>
-          <p class="footer-desc">Platform fashion premium terdepan dengan koleksi kurasi terbaik.</p>
-        </div>
-        <div>
-          <div class="footer-col-title">Koleksi</div>
-          <ul class="footer-links">
-            <li><a onclick="showPage('catalog')">Wanita</a></li>
-            <li><a onclick="showPage('catalog')">Pria</a></li>
-          </ul>
-        </div>
-        <div>
-          <div class="footer-col-title">Bantuan</div>
-          <ul class="footer-links">
-            <li><a onclick="showPage('about')">FAQ</a></li>
-            <li><a onclick="showPage('about')">Kontak</a></li>
-          </ul>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <span>© 2025 AURÈLE. All rights reserved.</span>
-        <span>Made with ♡ in Indonesia</span>
-      </div>
-    </footer>
   </div>
 
   <script src="script.js"></script>
 </body>
-
 </html>
