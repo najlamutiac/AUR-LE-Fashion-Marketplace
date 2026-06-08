@@ -1,10 +1,12 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
   <meta charset="UTF-8">
-  <title>Keranjang Belanja — AURÈLE</title>
+  <title>Koleksi Produk — AURÈLE</title>
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
   <div id="toast"></div>
 
@@ -12,11 +14,12 @@
   <nav class="nav" id="mainNav">
     <div class="nav-logo" onclick="showPage('landing')">AURÈLE</div>
     <ul class="nav-links">
-      <li><a onclick="showPage('catalog')">Koleksi</a></li>
-      <li><a onclick="showPage('catalog')">Pria</a></li>
-      <li><a onclick="showPage('catalog')">Wanita</a></li>
-      <li><a onclick="showPage('catalog')">Sale</a></li>
-      <li><a onclick="showPage('history')">History</a></li> <li><a onclick="showPage('about')">Tentang</a></li>
+      <li><a onclick="goToCatalog('all')">Koleksi</a></li>
+      <li><a onclick="goToCatalog('pria')">Pria</a></li>
+      <li><a onclick="goToCatalog('wanita')">Wanita</a></li>
+      <li><a onclick="goToCatalog('sale')">Sale</a></li>
+      <li><a onclick="showPage('history')">History</a></li>
+      <li><a onclick="showPage('about')">Tentang</a></li>
     </ul>
     <div class="nav-actions">
       <button class="nav-icon-btn" onclick="showPage('wishlist')" title="Wishlist">🤍</button>
@@ -24,26 +27,24 @@
         🛒 <span class="cart-badge">0</span>
       </button>
       <button class="nav-icon-btn" onclick="showPage('profile')" title="Profile">👤</button>
-      <button class="btn btn-outline" onclick="showPage('auth')" style="padding:10px 20px; font-size:11px">Login</button>
+      <button class="btn btn-outline" onclick="showPage('auth')"
+        style="padding:10px 20px; font-size:11px">Login</button>
     </div>
   </nav>
 
-  <div id="page-cart" class="page">
-    <div class="cart-container">
-      <div>
-        <h2 class="form-title" style="margin-bottom:20px;">Daftar Belanjaan</h2>
-        <div id="cartItemsList"></div>
-      </div>
-      <div class="cart-summary">
-        <h3 style="font-family:var(--font-display); font-size:24px; margin-bottom:20px;">Ringkasan Tagihan</h3>
-        <div class="summary-row"><span>Total Belanja</span><span id="cartSubtotal">Rp 0</span></div>
-        <div class="summary-row"><span>Biaya Ongkos Kirim</span><span style="color:green; font-weight:500;">GRATIS</span></div>
-        <div class="summary-row summary-total"><span>Total Pembayaran</span><span id="cartTotal">Rp 0</span></div>
-        <button class="btn btn-primary" style="width:100%; justify-content:center; margin-top:20px;" onclick="showPage('checkout')">Lanjut Langkah Pembayaran 💳</button>
+  <div id="page-catalog" class="page">
+    <div class="catalog-hero">
+      <h1 id="catalogTitle">Koleksi</h1>
+      <p>Menampilkan seluruh lini produk busana premium pilihan terbaik</p>
+    </div>
+    <div class="catalog-body">
+      <div class="catalog-content">
+        <div class="products-grid" id="catalogGrid"></div>
       </div>
     </div>
   </div>
 
   <script src="script.js"></script>
 </body>
+
 </html>

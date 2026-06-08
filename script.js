@@ -442,19 +442,41 @@ function filterFaq(el, cat) {
 }
 
 // ===================== APP INITIALIZER ON LOAD =====================
+// ===================== APP INITIALIZER ON LOAD =====================
 window.addEventListener('DOMContentLoaded', () => {
 
   const loader = document.getElementById('loader');
   if (loader) setTimeout(() => loader.classList.add('hide'), 800);
 
+  // Pastikan badge update di semua halaman
   updateCartBadge();
-  renderFeatured();
-  renderCatalog();
-  renderDetail();
-  renderCart();
-  renderWishlist();
-  renderHistory();
 
+  // 🔥 HANYA JALANKAN JIKA ELEMENNYA ADA DI HALAMAN TERSEBUT
+  if (document.getElementById('featuredGrid')) {
+    renderFeatured();
+  }
+
+  if (document.getElementById('catalogGrid')) {
+    renderCatalog();
+  }
+
+  if (document.getElementById('detailMainImg')) {
+    renderDetail();
+  }
+
+  if (document.getElementById('cartItemsList')) {
+    renderCart();
+  }
+
+  if (document.getElementById('wishlistGrid')) {
+    renderWishlist();
+  }
+
+  if (document.getElementById('historyListContainer')) {
+    renderHistory();
+  }
+
+  // Pengaturan tombol ukuran baju
   document.querySelectorAll('.size-btn').forEach(btn => {
     btn.addEventListener('click', function () {
       document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
