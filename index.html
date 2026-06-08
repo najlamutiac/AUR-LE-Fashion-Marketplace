@@ -1,18 +1,24 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>AURÈLE — Fashion Marketplace</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="style.css">
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap"
+    rel="stylesheet">
 </head>
+
 <body>
 
   <div class="page-loader" id="loader">
     <div class="loader-logo">AURÈLE</div>
-    <div class="loader-bar"><div class="loader-progress"></div></div>
+    <div class="loader-bar">
+      <div class="loader-progress"></div>
+    </div>
   </div>
   <div class="scroll-progress" id="scrollProgress"></div>
   <div id="toast"></div>
@@ -25,7 +31,8 @@
       <li><a onclick="goToCatalog('pria')">Pria</a></li>
       <li><a onclick="goToCatalog('wanita')">Wanita</a></li>
       <li><a onclick="goToCatalog('sale')">Sale</a></li>
-      <li><a onclick="showPage('history')">History</a></li> <li><a onclick="showPage('about')">Tentang</a></li>
+      <li><a onclick="showPage('history')">History</a></li>
+      <li><a onclick="showPage('about')">Tentang</a></li>
     </ul>
     <div class="nav-actions">
       <button class="nav-icon-btn" onclick="showPage('wishlist')" title="Wishlist">🤍</button>
@@ -33,7 +40,8 @@
         🛒 <span class="cart-badge">0</span>
       </button>
       <button class="nav-icon-btn" onclick="showPage('profile')" title="Profile">👤</button>
-      <button class="btn btn-outline" onclick="showPage('auth')" style="padding:10px 20px; font-size:11px">Login</button>
+      <button class="btn btn-outline" onclick="showPage('auth')"
+        style="padding:10px 20px; font-size:11px">Login</button>
     </div>
   </nav>
 
@@ -42,7 +50,8 @@
       <div class="hero-left">
         <div class="hero-eyebrow"><span class="hero-eyebrow-line"></span><span>Koleksi Terbaru 2025</span></div>
         <h1 class="hero-title">Fashion<br><em>yang</em><br>Menceritakan<br>Dirimu</h1>
-        <p class="hero-subtitle">Temukan koleksi eksklusif dari brand terpilih. Kualitas premium, gaya tak lekang waktu.</p>
+        <p class="hero-subtitle">Temukan koleksi eksklusif dari brand terpilih. Kualitas premium, gaya tak lekang waktu.
+        </p>
         <div class="hero-cta">
           <button class="btn btn-primary" onclick="showPage('catalog')">Belanja Sekarang</button>
           <button class="btn btn-outline" onclick="showPage('catalog')">Lihat Koleksi</button>
@@ -51,7 +60,7 @@
       <div class="hero-right">
         <div class="hero-image-container">
           <div>
-            <img src="Asset/trench.jpg" class="hero-figure">
+            <img src="trench.jpg" class="hero-figure">
           </div>
           <div class="hero-tag">New Season</div>
         </div>
@@ -59,17 +68,30 @@
     </section>
 
     <div class="features-strip">
-      <div class="feature-item"><span class="feature-icon">🚚</span><div class="feature-title">Gratis Ongkir</div><div class="feature-desc">Pengiriman gratis di atas 500rb</div></div>
-      <div class="feature-item"><span class="feature-icon">↩️</span><div class="feature-title">Mudah Retur</div><div class="feature-desc">30 hari jaminan pengembalian</div></div>
-      <div class="feature-item"><span class="feature-icon">🔒</span><div class="feature-title">Pembayaran Aman</div><div class="feature-desc">Enkripsi SSL 256-bit aman</div></div>
-      <div class="feature-item"><span class="feature-icon">💬</span><div class="feature-title">Support 24/7</div><div class="feature-desc">Hubungi kami kapan saja</div></div>
+      <div class="feature-item"><span class="feature-icon">🚚</span>
+        <div class="feature-title">Gratis Ongkir</div>
+        <div class="feature-desc">Pengiriman gratis di atas 500rb</div>
+      </div>
+      <div class="feature-item"><span class="feature-icon">↩️</span>
+        <div class="feature-title">Mudah Retur</div>
+        <div class="feature-desc">30 hari jaminan pengembalian</div>
+      </div>
+      <div class="feature-item"><span class="feature-icon">🔒</span>
+        <div class="feature-title">Pembayaran Aman</div>
+        <div class="feature-desc">Enkripsi SSL 256-bit aman</div>
+      </div>
+      <div class="feature-item"><span class="feature-icon">💬</span>
+        <div class="feature-title">Support 24/7</div>
+        <div class="feature-desc">Hubungi kami kapan saja</div>
+      </div>
     </div>
 
     <section class="featured-section">
       <div class="section-header">
         <div>
           <span class="section-tag">Featured</span>
-          <h2 class="section-title">Pilihan <em style="font-family:var(--font-display);font-style:italic;color:var(--gold)">Terbaik</em> Kami</h2>
+          <h2 class="section-title">Pilihan <em
+              style="font-family:var(--font-display);font-style:italic;color:var(--gold)">Terbaik</em> Kami</h2>
         </div>
         <button class="btn btn-outline" onclick="showPage('catalog')">Semua Produk →</button>
       </div>
@@ -114,4 +136,5 @@
 
   <script src="script.js"></script>
 </body>
+
 </html>

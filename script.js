@@ -1,13 +1,13 @@
 // ===================== MASTER DATA PRODUK =====================
 const products = [
-  { id: 1, name: 'Silk Wrap Dress', image: 'Asset/silk.jpg', category: 'wanita', brand: 'AURÈLE Studio', price: 1299000, orig: 1899000, color1: '#D4C4A8', color2: '#C4A882', rating: 4.8 },
-  { id: 2, name: 'Linen Blazer', image: 'Asset/blazer.jpg', category: 'pria', brand: 'Loro Piana Edit', price: 1650000, orig: null, color1: '#C0B090', color2: '#A89070', rating: 4.9 },
-  { id: 3, name: 'Wide Leg Trousers', image: 'Asset/wide.jpg', category: 'pria', brand: 'Studio Local', price: 899000, orig: 1100000, color1: '#1A1A1A', color2: '#333', rating: 4.6 },
-  { id: 4, name: 'Cashmere Turtleneck', image: 'Asset/turtleneck.jpg', category: 'pria', brand: 'AURÈLE Studio', price: 2100000, orig: null, color1: '#E8C5B0', color2: '#D4A88A', rating: 5.0 },
-  { id: 5, name: 'Pleated Midi Skirt', image: 'Asset/skirt2.jpg', category: 'wanita', brand: 'Local Label', price: 750000, orig: 950000, color1: '#8FA882', color2: '#708868', rating: 4.7 },
-  { id: 6, name: 'Oversized Trench', image: 'Asset/trench.jpg', category: 'pria', brand: 'Classic Edit', price: 3200000, orig: null, color1: '#C9A96E', color2: '#B8924A', rating: 4.9 },
-  { id: 7, name: 'Cotton Maxi Dress', image: 'Asset/cotton-dress.jpg',category: 'wanita', brand: 'Summer Studio', price: 980000, orig: 1250000, color1: '#E8D5C0', color2: '#D4B898', rating: 4.5 },
-  { id: 8, name: 'Structured Tote Bag', image: 'Asset/tote-bag.jpg', category: 'wanita', brand: 'Accessories', price: 1450000, orig: null, color1: '#8B6050', color2: '#6B4830', rating: 4.8 }
+  { id: 1, name: 'Silk Wrap Dress', image: 'silk.jpg', category: 'wanita', brand: 'AURÈLE Studio', price: 1299000, orig: 1899000, color1: '#D4C4A8', color2: '#C4A882', rating: 4.8 },
+  { id: 2, name: 'Linen Blazer', image: 'blazer.jpg', category: 'pria', brand: 'Loro Piana Edit', price: 1650000, orig: null, color1: '#C0B090', color2: '#A89070', rating: 4.9 },
+  { id: 3, name: 'Wide Leg Trousers', image: 'wide.jpg', category: 'pria', brand: 'Studio Local', price: 899000, orig: 1100000, color1: '#1A1A1A', color2: '#333', rating: 4.6 },
+  { id: 4, name: 'Cashmere Turtleneck', image: 'turtleneck.jpg', category: 'pria', brand: 'AURÈLE Studio', price: 2100000, orig: null, color1: '#E8C5B0', color2: '#D4A88A', rating: 5.0 },
+  { id: 5, name: 'Pleated Midi Skirt', image: 'skirt2.jpg', category: 'wanita', brand: 'Local Label', price: 750000, orig: 950000, color1: '#8FA882', color2: '#708868', rating: 4.7 },
+  { id: 6, name: 'Oversized Trench', image: 'trench.jpg', category: 'pria', brand: 'Classic Edit', price: 3200000, orig: null, color1: '#C9A96E', color2: '#B8924A', rating: 4.9 },
+  { id: 7, name: 'Cotton Maxi Dress', image: 'cotton-dress.jpg', category: 'wanita', brand: 'Summer Studio', price: 980000, orig: 1250000, color1: '#E8D5C0', color2: '#D4B898', rating: 4.5 },
+  { id: 8, name: 'Structured Tote Bag', image: 'tote-bag.jpg', category: 'wanita', brand: 'Accessories', price: 1450000, orig: null, color1: '#8B6050', color2: '#6B4830', rating: 4.8 }
 ];
 
 // ===================== LOCALSTORAGE HANDLERS =====================
