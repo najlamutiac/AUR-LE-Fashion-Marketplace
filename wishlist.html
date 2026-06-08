@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Wishlist Saya — AURÈLE</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="toast"></div>
+
+  <!-- Navbar Standard -->
+  <nav class="nav" id="mainNav">
+    <div class="nav-logo" onclick="showPage('landing')">AURÈLE</div>
+    <ul class="nav-links">
+      <li><a onclick="showPage('catalog')">Koleksi</a></li>
+      <li><a onclick="showPage('catalog')">Pria</a></li>
+      <li><a onclick="showPage('catalog')">Wanita</a></li>
+      <li><a onclick="showPage('catalog')">Sale</a></li>
+      <li><a onclick="showPage('history')">History</a></li> <li><a onclick="showPage('about')">Tentang</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="nav-icon-btn" onclick="showPage('wishlist')" title="Wishlist">🤍</button>
+      <button class="nav-icon-btn" onclick="showPage('cart')" title="Cart" style="position:relative">
+        🛒 <span class="cart-badge">0</span>
+      </button>
+      <button class="nav-icon-btn" onclick="showPage('profile')" title="Profile">👤</button>
+      <button class="btn btn-outline" onclick="showPage('auth')" style="padding:10px 20px; font-size:11px">Login</button>
+    </div>
+  </nav>
+
+  <div id="page-wishlist" class="page" style="padding:40px 80px;">
+    <div style="margin-bottom:40px; margin-top:20px;">
+      <span class="section-tag">Koleksi Pribadi</span>
+      <h1 class="section-title">Produk <em style="font-family:var(--font-display);font-style:italic;color:var(--gold)">Favorit</em> Saya</h1>
+    </div>
+    <div class="products-grid" id="wishlistGrid"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

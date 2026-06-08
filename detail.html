@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Checkout — AURÈLE</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="toast"></div>
+
+  <!-- Navbar Standard -->
+  <nav class="nav" id="mainNav">
+    <div class="nav-logo" onclick="showPage('landing')">AURÈLE</div>
+    <ul class="nav-links">
+      <li><a onclick="showPage('catalog')">Koleksi</a></li>
+      <li><a onclick="showPage('catalog')">Pria</a></li>
+      <li><a onclick="showPage('catalog')">Wanita</a></li>
+      <li><a onclick="showPage('catalog')">Sale</a></li>
+      <li><a onclick="showPage('history')">History</a></li> <li><a onclick="showPage('about')">Tentang</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="nav-icon-btn" onclick="showPage('wishlist')" title="Wishlist">🤍</button>
+      <button class="nav-icon-btn" onclick="showPage('cart')" title="Cart" style="position:relative">
+        🛒 <span class="cart-badge">0</span>
+      </button>
+      <button class="nav-icon-btn" onclick="showPage('profile')" title="Profile">👤</button>
+      <button class="btn btn-outline" onclick="showPage('auth')" style="padding:10px 20px; font-size:11px">Login</button>
+    </div>
+  </nav>
+
+  <div id="page-checkout" class="page" style="max-width:600px; margin:0 auto; padding-top:110px; padding-bottom:40px;">
+    <h2 class="form-title">Informasi Pengiriman</h2>
+    <p class="form-subtitle">Lengkapi koordinat alamat guna pengiriman ekspedisi logistik</p>
+    
+    <div class="form-group">
+      <label class="form-label">Nama Penerima Paket</label>
+      <input type="text" class="form-input" placeholder="Nama Penerima">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Alamat Rumah Lengkap</label>
+      <input type="text" class="form-input" placeholder="Nama jalan, nomor rumah, RT/RW, kota, provinsi">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Nomor Kontak Whatsapp</label>
+      <input type="tel" class="form-input" placeholder="08xxxxxxxxxx">
+    </div>
+
+    <div style="margin:40px 0; border-top:1px solid var(--border); padding-top:20px;">
+      <h4 class="form-label">Opsi Pembayaran:</h4>
+      <label style="display:block; margin:14px 0; cursor:pointer;"><input type="radio" name="paymethod" checked> Virtual Account Bank Transfer</label>
+      <label style="display:block; margin:14px 0; cursor:pointer;"><input type="radio" name="paymethod"> Gerbang Dompet Elektronik QRIS</label>
+    </div>
+
+    <button class="btn btn-primary" style="width:100%; justify-content:center;" onclick="placeOrder()">Selesaikan Konfirmasi Pesanan →</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

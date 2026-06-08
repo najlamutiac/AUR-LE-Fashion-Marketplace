@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Tentang Kami — AURÈLE</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div id="toast"></div>
+
+  <!-- Navbar Standard -->
+  <nav class="nav" id="mainNav">
+    <div class="nav-logo" onclick="showPage('landing')">AURÈLE</div>
+    <ul class="nav-links">
+      <li><a onclick="showPage('catalog')">Koleksi</a></li>
+      <li><a onclick="showPage('catalog')">Pria</a></li>
+      <li><a onclick="showPage('catalog')">Wanita</a></li>
+      <li><a onclick="showPage('catalog')">Sale</a></li>
+      <li><a onclick="showPage('history')">History</a></li>
+      <li><a onclick="showPage('about')">Tentang</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="nav-icon-btn" onclick="showPage('wishlist')" title="Wishlist">🤍</button>
+      <button class="nav-icon-btn" onclick="showPage('cart')" title="Cart" style="position:relative">
+        🛒 <span class="cart-badge">0</span>
+      </button>
+      <button class="nav-icon-btn" onclick="showPage('profile')" title="Profile">👤</button>
+      <button class="btn btn-outline" onclick="showPage('auth')"
+        style="padding:10px 20px; font-size:11px">Login</button>
+    </div>
+  </nav>
+
+  <!-- <div id="page-about" class="page">
+    <div class="about-header">
+      <h1 class="section-title">Tentang <em>AURÈLE</em></h1>
+      <p style="color:var(--muted); margin-top:10px;">Platform Kurasi Fashion Premium Modern Indonesia</p>
+    </div>
+    <div class="about-content" style="max-width:800px; margin:40px auto; padding:0 20px;">
+      <p style="margin-bottom:30px;">AURÈLE berkomitmen menghadirkan produk kurasi fashion berkelas hasil kolaborasi bersama desainer lokal pilihan. Kami merawat setiap detail jengkal jalinan benang demi memastikan penampilan elegan Anda bertahan melintasi waktu.</p>
+      
+      <h3 style="color:var(--charcoal); font-family:var(--font-display); font-size:28px; margin-bottom:16px;">Pertanyaan Umum (FAQ)</h3>
+      <p style="margin-bottom:16px;"><b>Apakah barang yang dijual asli?</b><br>Tentu saja. Semua barang diproses melewati inspeksi keaslian otentik 100% dari partner resmi brand.</p>
+      <p><b>Bagaimana melacak status pengiriman?</b><br>Nomor resi pengiriman otomatis dikirimkan ke email terdaftar sesaat setelah barang diserahkan ke kurir logistik.</p>
+    </div>
+  </div> -->
+
+
+
+  <!-- CODINGAN COPYAN DR CODE SEBELAH -->
+  <!-- ===================== PAGE: ABOUT ===================== -->
+  <div id="page-about" class="page">
+
+    <!-- Tabs for About / Contact / FAQ -->
+    <div style="padding-top:70px;background:var(--ivory);">
+      <div style="display:flex;border-bottom:1px solid var(--border);padding:0 80px;">
+        <button class="auth-tab active" style="padding:20px 0;margin-right:40px;font-size:13px;"
+          onclick="switchAboutTab(this,'about-content')">Tentang Kami</button>
+        <button class="auth-tab" style="padding:20px 0;margin-right:40px;font-size:13px;"
+          onclick="switchAboutTab(this,'contact-content')">Hubungi Kami</button>
+        <button class="auth-tab" style="padding:20px 0;font-size:13px;"
+          onclick="switchAboutTab(this,'faq-content')">FAQ</button>
+      </div>
+    </div>
+
+    <!-- About Content -->
+    <div id="about-content">
+      <div class="about-hero">
+        <div class="about-hero-content">
+          <span class="section-tag">Tentang AURÈLE</span>
+          <h1 class="about-title">Kami adalah<br><em>Fashion</em><br>untuk Semua</h1>
+          <p class="about-text">AURÈLE lahir dari passion terhadap fashion yang berkualitas dan terjangkau. Sejak 2018,
+            kami menghubungkan ribuan brand terbaik dengan jutaan pelanggan di seluruh Indonesia.</p>
+          <button class="btn btn-primary" onclick="showPage('catalog')">Jelajahi Koleksi</button>
+        </div>
+        <div class="about-visual">
+          <div class="about-visual-grid">
+            <div class="about-visual-box" style="background:linear-gradient(135deg,var(--cream),var(--blush));">
+              <span
+                style="font-family:var(--font-display);font-size:60px;font-weight:300;color:var(--gold);opacity:0.6;">2018</span>
+            </div>
+            <div class="about-visual-box" style="background:var(--charcoal);">
+              <div style="text-align:center;color:var(--ivory);">
+                <div style="font-family:var(--font-display);font-size:40px;font-weight:300;">1.2M+</div>
+                <div style="font-size:11px;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold);">Pelanggan
+                </div>
+              </div>
+            </div>
+            <div class="about-visual-box" style="background:linear-gradient(135deg,var(--gold-light),var(--gold));">
+              <div style="text-align:center;">
+                <div style="font-family:var(--font-display);font-size:40px;font-weight:300;color:var(--charcoal);">500+
+                </div>
+                <div
+                  style="font-size:11px;letter-spacing:0.15em;text-transform:uppercase;color:var(--charcoal);opacity:0.6;">
+                  Brand</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-values">
+        <span class="section-tag">Nilai Kami</span>
+        <h2 class="section-title" style="color:var(--ivory);">Yang Mendorong<br>Kami Bergerak</h2>
+        <div class="values-grid">
+          <div class="value-item">
+            <div class="value-num">01</div>
+            <div class="value-title">Kualitas Tanpa Kompromi</div>
+            <div class="value-desc">Setiap produk yang kami jual melewati seleksi ketat. Kami memastikan hanya yang
+              terbaik sampai ke tangan Anda.</div>
+          </div>
+          <div class="value-item">
+            <div class="value-num">02</div>
+            <div class="value-title">Keberlanjutan</div>
+            <div class="value-desc">Kami berkomitmen untuk mendukung fashion yang berkelanjutan dengan memilih brand
+              yang peduli lingkungan.</div>
+          </div>
+          <div class="value-item">
+            <div class="value-num">03</div>
+            <div class="value-title">Inklusivitas</div>
+            <div class="value-desc">Fashion untuk semua — semua ukuran, semua latar belakang, semua gaya. Tidak ada yang
+              tertinggal di AURÈLE.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Contact Content -->
+    <div id="contact-content" style="display:none;">
+      <div class="contact-section">
+        <div class="contact-form">
+          <span class="section-tag">Hubungi Kami</span>
+          <h2 style="font-family:var(--font-display);font-size:52px;font-weight:300;margin-bottom:36px;">Ada
+            yang<br>bisa kami bantu?</h2>
+          <div class="form-group">
+            <label class="form-label">Nama Lengkap</label>
+            <input type="text" class="form-input" placeholder="Nama Anda">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email</label>
+            <input type="email" class="form-input" placeholder="email@contoh.com">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Subjek</label>
+            <select class="form-input">
+              <option>Pertanyaan Pesanan</option>
+              <option>Pengiriman & Retur</option>
+              <option>Pertanyaan Produk</option>
+              <option>Kerjasama Brand</option>
+              <option>Lainnya</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Pesan</label>
+            <textarea class="form-input" rows="5" placeholder="Tulis pesan Anda di sini..."
+              style="resize:vertical;"></textarea>
+          </div>
+          <button class="btn btn-primary"
+            onclick="showToast('Pesan terkirim! Kami akan segera menghubungi Anda.')">Kirim Pesan →</button>
+        </div>
+        <div class="contact-info">
+          <span class="section-tag">Info Kontak</span>
+          <div style="margin-top:28px;">
+            <div class="contact-info-item">
+              <div class="contact-info-icon">📧</div>
+              <div>
+                <div class="contact-info-title">Email</div>
+                <div class="contact-info-text">hello@aurele.id<br>support@aurele.id</div>
+              </div>
+            </div>
+            <div class="contact-info-item">
+              <div class="contact-info-icon">📞</div>
+              <div>
+                <div class="contact-info-title">Telepon</div>
+                <div class="contact-info-text">+62 21 5555 1234<br>Senin–Jumat, 09.00–18.00</div>
+              </div>
+            </div>
+            <div class="contact-info-item">
+              <div class="contact-info-icon">📍</div>
+              <div>
+                <div class="contact-info-title">Kantor</div>
+                <div class="contact-info-text">Gedung AURÈLE Tower<br>Jl. Sudirman No. 45, Jakarta Selatan<br>DKI
+                  Jakarta 12190</div>
+              </div>
+            </div>
+            <div class="contact-info-item">
+              <div class="contact-info-icon">💬</div>
+              <div>
+                <div class="contact-info-title">Live Chat</div>
+                <div class="contact-info-text">Tersedia 24/7 melalui<br>aplikasi dan website</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FAQ Content -->
+    <div id="faq-content" style="display:none;">
+      <div class="faq-section">
+        <span class="section-tag">FAQ</span>
+        <h2 class="section-title">Pertanyaan<br>yang Sering Ditanya</h2>
+        <div class="faq-grid">
+          <div>
+            <a class="faq-cat active" onclick="filterFaq(this,'all')">Semua Pertanyaan</a>
+            <a class="faq-cat" onclick="filterFaq(this,'order')">Pesanan</a>
+            <a class="faq-cat" onclick="filterFaq(this,'shipping')">Pengiriman</a>
+            <a class="faq-cat" onclick="filterFaq(this,'return')">Retur & Refund</a>
+            <a class="faq-cat" onclick="filterFaq(this,'payment')">Pembayaran</a>
+            <a class="faq-cat" onclick="filterFaq(this,'account')">Akun</a>
+          </div>
+          <div id="faqItems">
+            <div class="faq-item">
+              <div class="faq-question" onclick="toggleFaq(this)">Bagaimana cara melacak pesanan saya? <span
+                  class="faq-toggle">+</span></div>
+              <div class="faq-answer">Anda dapat melacak pesanan melalui halaman "Pesanan Saya" di profil, atau dengan
+                memasukkan nomor pesanan di halaman Lacak Pesanan. Email konfirmasi juga akan dikirim beserta link
+                tracking.</div>
+            </div>
+            <div class="faq-item">
+              <div class="faq-question" onclick="toggleFaq(this)">Berapa lama waktu pengiriman? <span
+                  class="faq-toggle">+</span></div>
+              <div class="faq-answer">Pengiriman reguler memakan waktu 3-5 hari kerja, ekspres 1-2 hari kerja, dan same
+                day tersedia untuk area Jabodetabek. Semua pesanan diproses dalam 1×24 jam setelah pembayaran
+                dikonfirmasi.</div>
+            </div>
+            <div class="faq-item">
+              <div class="faq-question" onclick="toggleFaq(this)">Apakah saya bisa mengembalikan barang? <span
+                  class="faq-toggle">+</span></div>
+              <div class="faq-answer">Ya, kami menerima retur dalam 30 hari sejak barang diterima. Barang harus dalam
+                kondisi asli, belum dipakai, dan dengan tag masih terpasang. Biaya pengiriman retur gratis untuk produk
+                yang cacat atau salah kirim.</div>
+            </div>
+            <div class="faq-item">
+              <div class="faq-question" onclick="toggleFaq(this)">Metode pembayaran apa saja yang tersedia? <span
+                  class="faq-toggle">+</span></div>
+              <div class="faq-answer">Kami menerima kartu kredit/debit (Visa, Mastercard), transfer bank, e-wallet
+                (GoPay, OVO, Dana, ShopeePay), QRIS, dan bayar di tempat (COD) untuk area tertentu.</div>
+            </div>
+            <div class="faq-item">
+              <div class="faq-question" onclick="toggleFaq(this)">Apakah produk yang dijual original? <span
+                  class="faq-toggle">+</span></div>
+              <div class="faq-answer">100% ya. AURÈLE hanya bermitra dengan brand dan distributor resmi. Setiap produk
+                melewati verifikasi keaslian sebelum dikirimkan ke pelanggan. Kami memberikan garansi keaslian untuk
+                setiap produk.</div>
+            </div>
+            <div class="faq-item">
+              <div class="faq-question" onclick="toggleFaq(this)">Bagaimana cara mendaftar sebagai brand partner? <span
+                  class="faq-toggle">+</span></div>
+              <div class="faq-answer">Anda dapat mengajukan kerjasama melalui halaman "Kerjasama Brand" atau mengirimkan
+                email ke partnership@aurele.id. Tim kami akan menghubungi dalam 3-5 hari kerja untuk proses selanjutnya.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="footer" style="margin-top:0;">
+      <div class="footer-bottom" style="border-top:none;padding-top:0;">
+        <span>© 2025 AURÈLE. All rights reserved.</span>
+        <span>Made with ♡ in Indonesia</span>
+      </div>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

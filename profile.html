@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product - AURÈLE</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="nav" id="mainNav">
+        <div class="nav-logo" onclick="showPage('landing')">AURÈLE</div>
+        <ul class="nav-links">
+            <li><a onclick="showPage('catalog')">Koleksi</a></li>
+            <li><a onclick="showPage('catalog')">Pria</a></li>
+            <li><a onclick="showPage('catalog')">Wanita</a></li>
+            <li><a onclick="showPage('catalog')">Sale</a></li>
+            <li><a onclick="showPage('history')">History</a></li>
+            <li><a onclick="showPage('about')">Tentang</a></li>
+        </ul>
+        <div class="nav-actions">
+            <button class="nav-icon-btn" onclick="showPage('wishlist')" title="Wishlist">🤍</button>
+            <button class="nav-icon-btn" onclick="showPage('cart')" title="Cart" style="position:relative">
+                🛒 <span class="cart-badge">0</span>
+            </button>
+            <button class="nav-icon-btn" onclick="showPage('profile')" title="Profile">👤</button>
+            <button class="btn btn-outline" onclick="showPage('auth')"
+                style="padding:10px 20px; font-size:11px">Login</button>
+        </div>
+    </nav>
+    <!-- ===================== PAGE: PROFILE ===================== -->
+    <div id="page-profile" class="page">
+        <div class="profile-header">
+            <div class="profile-avatar">S</div>
+            <div class="profile-info">
+                <div class="profile-name">Sari Dewi</div>
+                <div class="profile-email">sari.dewi@email.com · Member sejak 2023</div>
+                <div class="profile-stats">
+                    <div class="profile-stat">
+                        <div class="profile-stat-num">24</div>
+                        <div class="profile-stat-label">Pesanan</div>
+                    </div>
+                    <div class="profile-stat">
+                        <div class="profile-stat-num">12</div>
+                        <div class="profile-stat-label">Wishlist</div>
+                    </div>
+                    <div class="profile-stat">
+                        <div class="profile-stat-num">8</div>
+                        <div class="profile-stat-label">Ulasan</div>
+                    </div>
+                    <div class="profile-stat">
+                        <div class="profile-stat-num">Gold</div>
+                        <div class="profile-stat-label">Member</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="profile-body">
+            <nav class="profile-nav">
+                <div class="profile-nav-item active" onclick="switchProfileTab(this,'orders')"><span
+                        class="profile-nav-icon">📦</span> Pesanan Saya</div>
+                <div class="profile-nav-item" onclick="switchProfileTab(this,'address')"><span
+                        class="profile-nav-icon">📍</span> Alamat</div>
+                <div class="profile-nav-item" onclick="switchProfileTab(this,'payment')"><span
+                        class="profile-nav-icon">💳</span> Pembayaran</div>
+                <div class="profile-nav-item" onclick="switchProfileTab(this,'settings')"><span
+                        class="profile-nav-icon">⚙️</span> Pengaturan</div>
+                <div class="profile-nav-item" onclick="switchProfileTab(this,'reviews')"><span
+                        class="profile-nav-icon">⭐</span> Ulasan Saya</div>
+                <div class="profile-nav-item" style="margin-top:auto;color:#c0392b;" onclick="showPage('landing')"><span
+                        class="profile-nav-icon">🚪</span> Keluar</div>
+            </nav>
+
+            <div class="profile-content" id="profileContent">
+                <!-- Orders Tab (default) -->
+                <div id="tab-orders">
+                    <h3 style="font-family:var(--font-display);font-size:32px;font-weight:300;margin-bottom:28px;">
+                        Riwayat Pesanan</h3>
+                    <table class="orders-table">
+                        <thead>
+                            <tr>
+                                <th>No. Pesanan</th>
+                                <th>Tanggal</th>
+                                <th>Produk</th>
+                                <th>Total</th>
+                                <th>Status</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>#AUR-2025-08743</strong></td>
+                                <td>12 Jan 2025</td>
+                                <td>Silk Wrap Dress + 2 item</td>
+                                <td>Rp 3.297.000</td>
+                                <td><span class="order-status status-processing">Diproses</span></td>
+                                <td><button class="btn btn-outline" style="padding:6px 14px;font-size:11px;"
+                                        onclick="showPage('detail')">Detail</button></td>
+                            </tr>
+                            <tr>
+                                <td><strong>#AUR-2024-07621</strong></td>
+                                <td>28 Des 2024</td>
+                                <td>Linen Blazer</td>
+                                <td>Rp 1.650.000</td>
+                                <td><span class="order-status status-delivered">Selesai</span></td>
+                                <td><button class="btn btn-outline"
+                                        style="padding:6px 14px;font-size:11px;">Detail</button></td>
+                            </tr>
+                            <tr>
+                                <td><strong>#AUR-2024-06845</strong></td>
+                                <td>5 Des 2024</td>
+                                <td>Cashmere Turtleneck + 1 item</td>
+                                <td>Rp 2.100.000</td>
+                                <td><span class="order-status status-shipped">Dikirim</span></td>
+                                <td><button class="btn btn-outline"
+                                        style="padding:6px 14px;font-size:11px;">Lacak</button></td>
+                            </tr>
+                            <tr>
+                                <td><strong>#AUR-2024-05302</strong></td>
+                                <td>20 Nov 2024</td>
+                                <td>Wide Leg Trousers</td>
+                                <td>Rp 899.000</td>
+                                <td><span class="order-status status-delivered">Selesai</span></td>
+                                <td><button class="btn btn-outline"
+                                        style="padding:6px 14px;font-size:11px;">Detail</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Settings Tab -->
+                <div id="tab-settings" style="display:none;">
+                    <h3 style="font-family:var(--font-display);font-size:32px;font-weight:300;margin-bottom:28px;">
+                        Pengaturan Akun</h3>
+                    <div style="max-width:480px;">
+                        <div class="form-row">
+                            <div class="form-group"><label class="form-label">Nama Depan</label><input type="text"
+                                    class="form-input" value="Sari"></div>
+                            <div class="form-group"><label class="form-label">Nama Belakang</label><input type="text"
+                                    class="form-input" value="Dewi"></div>
+                        </div>
+                        <div class="form-group"><label class="form-label">Email</label><input type="email"
+                                class="form-input" value="sari.dewi@email.com"></div>
+                        <div class="form-group"><label class="form-label">No. Telepon</label><input type="tel"
+                                class="form-input" value="+62 812 3456 7890"></div>
+                        <div class="form-group"><label class="form-label">Password Baru</label><input type="password"
+                                class="form-input" placeholder="Kosongkan jika tidak diubah"></div>
+                        <button class="btn btn-primary" onclick="showToast('Profil berhasil disimpan! ✓')">Simpan
+                            Perubahan</button>
+                    </div>
+                </div>
+
+                <!-- Address Tab -->
+                <div id="tab-address" style="display:none;">
+                    <h3 style="font-family:var(--font-display);font-size:32px;font-weight:300;margin-bottom:28px;">
+                        Alamat Tersimpan</h3>
+                    <div style="display:grid;gap:16px;">
+                        <div
+                            style="border:2px solid var(--gold);border-radius:var(--radius);padding:24px;position:relative;background:var(--cream);">
+                            <span
+                                style="position:absolute;top:16px;right:16px;background:var(--gold);color:white;padding:3px 10px;font-size:10px;letter-spacing:0.1em;border-radius:var(--radius);">UTAMA</span>
+                            <div style="font-weight:500;margin-bottom:6px;">Sari Dewi</div>
+                            <div style="font-size:14px;color:var(--muted);line-height:1.7;">Jl. Sudirman No. 45, Lantai
+                                3<br>Jakarta Selatan, DKI Jakarta 12190<br>+62 812 3456 7890</div>
+                            <div style="display:flex;gap:12px;margin-top:16px;">
+                                <button class="btn btn-outline" style="padding:8px 16px;font-size:11px;">Edit</button>
+                                <button
+                                    style="font-size:12px;color:var(--muted);background:none;border:none;cursor:pointer;">Hapus</button>
+                            </div>
+                        </div>
+                        <button class="btn btn-outline" style="justify-content:center;border-style:dashed;">+ Tambah
+                            Alamat Baru</button>
+                    </div>
+                </div>
+
+                <!-- Payment Tab -->
+                <div id="tab-payment" style="display:none;">
+                    <h3 style="font-family:var(--font-display);font-size:32px;font-weight:300;margin-bottom:28px;">
+                        Metode Pembayaran</h3>
+                    <div style="display:grid;gap:16px;max-width:400px;">
+                        <div
+                            style="border:1px solid var(--border);border-radius:var(--radius);padding:20px;display:flex;align-items:center;gap:16px;">
+                            <span style="font-size:28px;">💳</span>
+                            <div style="flex:1;">
+                                <div style="font-weight:500;">•••• •••• •••• 4321</div>
+                                <div style="font-size:12px;color:var(--muted);">Visa · Exp 12/26</div>
+                            </div>
+                            <button
+                                style="font-size:12px;color:var(--muted);background:none;border:none;cursor:pointer;">Hapus</button>
+                        </div>
+                        <button class="btn btn-outline" style="justify-content:center;border-style:dashed;">+ Tambah
+                            Kartu Baru</button>
+                    </div>
+                </div>
+
+                <!-- Reviews Tab -->
+                <div id="tab-reviews" style="display:none;">
+                    <h3 style="font-family:var(--font-display);font-size:32px;font-weight:300;margin-bottom:28px;">
+                        Ulasan Saya</h3>
+                    <div style="display:flex;flex-direction:column;gap:16px;">
+                        <div style="border:1px solid var(--border);border-radius:var(--radius);padding:24px;">
+                            <div style="display:flex;gap:12px;margin-bottom:12px;align-items:center;">
+                                <div
+                                    style="width:56px;height:72px;background:var(--cream);border-radius:var(--radius);flex-shrink:0;">
+                                </div>
+                                <div>
+                                    <div style="font-weight:500;margin-bottom:4px;">Silk Wrap Dress</div>
+                                    <div class="stars" style="font-size:14px;display:flex;gap:2px;">
+                                        <span style="color:var(--gold)">★★★★★</span>
+                                    </div>
+                                </div>
+                                <div style="margin-left:auto;font-size:12px;color:var(--muted);">28 Des 2024</div>
+                            </div>
+                            <p style="font-size:14px;color:var(--muted);line-height:1.7;">"Kualitasnya luar biasa! Bahan
+                                silk terasa sangat premium dan nyaman dipakai. Ukurannya pas dan warnanya persis seperti
+                                di foto. Sangat rekomendasikan!"</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+    <script src="script.js"></script>
+</html>

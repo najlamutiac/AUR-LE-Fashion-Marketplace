@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Masuk & Daftar Akun — AURÈLE</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="toast"></div>
+
+  <div id="page-auth" class="page">
+    <div style="display:grid; grid-template-columns:1fr 1fr; min-height:100vh;">
+      <div class="auth-left">
+        <div class="auth-brand">AUR<em>È</em>LE</div>
+        <p class="auth-tagline">Selamat datang di dunia fashion premium. Bergabunglah bersama jutaan pelanggan kami.</p>
+        <div class="auth-testimonial">
+          <p class="auth-testimonial-text">"AURÈLE mengubah cara saya berbelanja. Kualitas luar biasa dengan pengalaman mewah."</p>
+          <span class="auth-testimonial-author">— Sari Dewi, Jakarta</span>
+        </div>
+      </div>
+      <div class="auth-right">
+        <div class="auth-form-container">
+          <div class="auth-tabs">
+            <button class="auth-tab active" id="tab-login" onclick="switchAuthTab('login')">Masuk</button>
+            <button class="auth-tab" id="tab-signup" onclick="switchAuthTab('signup')">Daftar</button>
+          </div>
+
+          <!-- Login Form Container -->
+          <div class="auth-form active" id="form-login">
+            <h2 class="form-title">Selamat Datang</h2>
+            <p class="form-subtitle">Masuk ke akun AURÈLE Anda</p>
+            <div class="form-group">
+              <label class="form-label">Email</label>
+              <input type="email" id="login-email" class="form-input" placeholder="nama@email.com">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Password</label>
+              <input type="password" id="login-password" class="form-input" placeholder="••••••••">
+            </div>
+            <div class="form-forgot"><a href="#" onclick="showToast('Link pemulihan kata sandi dikirim ke email!')">Lupa password?</a></div>
+            <button class="btn btn-primary" style="width:100%; justify-content:center;" onclick="doLogin()">Masuk →</button>
+            <div class="form-divider"><span class="form-divider-line"></span><span>atau</span><span class="form-divider-line"></span></div>
+            <button class="btn-social" onclick="showToast('Menghubungkan layanan API Google...')">🌐 Masuk dengan Google</button>
+          </div>
+
+          <!-- Register Form Container -->
+          <div class="auth-form" id="form-signup">
+            <h2 class="form-title">Buat Akun</h2>
+            <p class="form-subtitle">Bergabung dengan komunitas AURÈLE</p>
+            <div class="form-group">
+              <label class="form-label">Nama Lengkap</label>
+              <input type="text" id="signup-name" class="form-input" placeholder="Nama Lengkap">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Email</label>
+              <input type="email" id="signup-email" class="form-input" placeholder="nama@email.com">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Password Baru</label>
+              <input type="password" id="signup-password" class="form-input" placeholder="Minimal 8 karakter">
+            </div>
+            <button class="btn btn-primary" style="width:100%; justify-content:center;" onclick="doSignup()">Buat Akun →</button>
+          </div>
+
+          <p style="text-align:center; margin-top:24px;">
+            <button class="back-btn" onclick="showPage('landing')">← Kembali ke Beranda</button>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
